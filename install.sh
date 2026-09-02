@@ -2,7 +2,7 @@
 set -e
 
 # ==============================================================================
-#  myf-linuwu - Interactive Modular Installer (English)
+#  myf-linuwu - Interactive Modular Installer with Detailed Explanations
 # ==============================================================================
 
 if [ "$EUID" -ne 0 ]; then
@@ -38,35 +38,63 @@ ask_user() {
   done
 }
 
-echo "=========================================================="
+echo "=================================================================="
 echo "  🐧 myf-linuwu - Acer WMI/ACPI DKMS Driver Installer"
 echo "  Author: @bymayfe | License: GPL-2.0"
-echo "=========================================================="
+echo "=================================================================="
 echo ""
 
-# 1. Ask for DKMS module build & install
+# ------------------------------------------------------------------------------
+# 1. DKMS Module Build & Install
+# ------------------------------------------------------------------------------
+echo "📌 [Component 1/3] linuwu_sense DKMS Kernel Driver"
+echo "   ℹ️  What this does:"
+echo "       • Provides kernel-level Acer WMI/ACPI hardware control for Predator & Nitro laptops."
+echo "       • FIXES ACPI timing issues on AMD Ryzen Zen 4 (7000/8000 mobile series)."
+echo "       • Adds live WMI sysfs debugging node at '/sys/.../nitro_sense/raw_profile'."
+echo "       • Filters redundant EC handshake signals to prevent unwanted hardware orange flashes."
+echo "       • Automatically rebuilds on kernel updates via DKMS."
+echo ""
 BUILD_DKMS=true
-if ! ask_user "👉 1. Build and install linuwu_sense kernel module via DKMS?" "Y"; then
+if ! ask_user "👉 Build and install linuwu_sense kernel module via DKMS?" "Y"; then
   BUILD_DKMS=false
 fi
+echo ""
 
-# 2. Ask for Immediate Module Load
+# ------------------------------------------------------------------------------
+# 2. Immediate Module Activation
+# ------------------------------------------------------------------------------
 LOAD_MODULE=true
 if [ "$BUILD_DKMS" = true ]; then
-  if ! ask_user "👉 2. Load and activate linuwu_sense kernel module immediately?" "Y"; then
+  echo "📌 [Component 2/3] Kernel Module Activation"
+  echo "   ℹ️  What this does:"
+  echo "       • Unloads any legacy/running acer-wmi driver and loads the new linuwu_sense module immediately."
+  echo "       • Activates '/sys/module/linuwu_sense/drivers/platform:acer-wmi/acer-wmi/four_zoned_kb/' without rebooting."
+  echo ""
+  if ! ask_user "👉 Load and activate linuwu_sense kernel module immediately?" "Y"; then
     LOAD_MODULE=false
   fi
+  echo ""
 fi
 
-# 3. Ask for Acer Nitro HWDB keymaps
+# ------------------------------------------------------------------------------
+# 3. HWDB Keymaps
+# ------------------------------------------------------------------------------
+echo "📌 [Component 3/3] Hardware Keyboard Keymaps (udev hwdb)"
+echo "   ℹ️  What this does:"
+echo "       • FIXES non-working Fn+F11 (keyboard brightness down) and Fn+F12 (brightness up)."
+echo "       • Maps the dedicated NitroSense key (scancode 0xf5) to prog1 for instant GUI launching."
+echo "       • Applies hardware mappings for Acer Nitro 16 (AN16-42 & compatible models)."
+echo ""
 INSTALL_HWDB=true
-if ! ask_user "👉 3. Install Acer Nitro 16 Hardware Keymaps (Fn+F11/F12 brightness & Nitro key)?" "Y"; then
+if ! ask_user "👉 Install Acer Nitro 16 Hardware Keymaps (Fn+F11/F12 & Nitro key)?" "Y"; then
   INSTALL_HWDB=false
 fi
-
 echo ""
+
+echo "=================================================================="
 echo "🚀 Proceeding with installation..."
-echo "----------------------------------------------------------"
+echo "=================================================================="
 
 if [ "$BUILD_DKMS" = true ]; then
   echo "📦 [1/3] Preparing DKMS source directory at ${SRC_DIR}..."
@@ -96,10 +124,11 @@ if [ "$INSTALL_HWDB" = true ]; then
     cp -fv "${SCRIPT_DIR}/configs/90-acer-nitro-an16.hwdb" /etc/udev/hwdb.d/
     systemd-hwdb update || true
     udevadm trigger /dev/input/event* 2>/dev/null || true
-    echo "✓ HWDB keymap installed (Fn+F11/F12 brightness & NitroSense key active)."
+    echo "✓ HWDB keymap active: Fn+F11/F12 brightness and NitroSense key working."
   fi
 fi
 
-echo "----------------------------------------------------------"
+echo "=================================================================="
 echo "✅ [myf-linuwu] Installation successfully completed!"
 echo "📌 Check driver version: cat /sys/module/linuwu_sense/drivers/platform:acer-wmi/acer-wmi/nitro_sense/version"
+echo "=================================================================="
