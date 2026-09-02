@@ -23,7 +23,7 @@ Orijinal [linuwu-sense](https://github.com/linuwu-sense/linuwu-sense) sürücüs
 
 ### Tek Komutla Kurulum:
 ```bash
-git clone https://github.com/KULLANICI_ADINIZ/myf-linuwu.git
+git clone https://github.com/bymayfe/myf-linuwu.git
 cd myf-linuwu
 chmod +x install.sh uninstall.sh
 sudo ./install.sh
