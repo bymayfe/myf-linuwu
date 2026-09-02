@@ -30,6 +30,8 @@ Bu proje, Acer Predator ve Nitro serisi dizüstü bilgisayarlar için geliştiri
 
 ## 🚀 Orijinal Sürücüye Göre Yapılan Farklılıklar & İyileştirmeler
 
+> 📖 **Detaylı teknik değişiklik günlüğü için [CHANGELOG.md](CHANGELOG.md) dosyasına göz atabilirsiniz.**
+
 | Özellik | Orijinal `linuwu-sense` | `myf-linuwu` (Bu Fork) |
 | :--- | :--- | :--- |
 | **Acer Nitro 16 (AN16-42 / 8845HS) Desteği** | Genel `predator_v4` eşleşmesi | Zen 4 mobile mimarisine özel optimize WMI/ACPI zamanlamaları |
