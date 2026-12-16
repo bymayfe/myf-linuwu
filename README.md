@@ -38,6 +38,7 @@ Bu proje, Acer Predator ve Nitro serisi dizüstü bilgisayarlar için geliştiri
 | **Mod (Turbo) tuşu** | Modu sürücü değiştirir | Tuş basışı `KEY_PROG2` olarak iletilir, modu kullanıcı alanındaki bir program değiştirir |
 | **`raw_profile`** | Yok | Ham WMI profil kodunu okuyup yazan sysfs dosyası (hata ayıklama için) |
 | **Klavye eşlemeleri (hwdb)** | Yok | Fn+F8 mikrofon, Fn+F11 / Fn+F12 klavye ışığı ve NitroSense tuşu |
+| **Fn+F8 mikrofon ışığı (AN16-42)** | Yok | Mikrofon kapalıyken yanar (kurulumdan sonra yeniden başlatma gerekir) |
 | **Fn+F10 touchpad bildirimi (AN16-42)** | Hep "kapalı" bildirir | Gerçek durumu bildirir |
 | **Kurulum** | `make` ile | DKMS kuran `install.sh` ve kaldıran `uninstall.sh` |
 

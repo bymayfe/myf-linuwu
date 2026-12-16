@@ -13,8 +13,9 @@ Bu belge, **[myf-linuwu](https://github.com/bymayfe/myf-linuwu)** ile orijinal *
 
 ### Kurulum
 - **`install.sh`:** Sürücüyü DKMS ile derler, kurar ve yükler.
-- **`uninstall.sh`:** Modülü, DKMS kaydını ve kaynak dosyalarını kaldırır.
+- **`uninstall.sh`:** Modülü, DKMS kaydını, kaynak dosyalarını, tuş eşlemesini ve mikrofon ışığı ayarını kaldırır.
 - **Klavye eşlemeleri:** Fn+F8 mikrofon, Fn+F11 / Fn+F12 klavye ışığı ve NitroSense tuşu için hwdb kuralı eklendi. Önceki sürümde Fn+F8 yanlışlıkla klavye ışığına bağlıydı.
+- **Mikrofon ışığı (AN16-42):** Fn+F8 ışığını açan `snd_hda_intel` ayarı eklendi. Yalnızca bu modelde kurulur ve yeniden başlatınca etkinleşir.
 
 ### Belge düzeltmesi
 Bu belgenin ve README'nin önceki sürümlerinde Zen 4'e özel WMI zamanlamaları, RGB bellek güvenliği düzeltmeleri ve gereksiz EC sinyallerini önleyen bir filtre yazıyordu. Sürücüde böyle değişiklikler yoktur, bu maddeler kaldırıldı.

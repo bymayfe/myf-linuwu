@@ -83,6 +83,7 @@ fi
 echo "📌 [Component 3/3] Hardware Keyboard Keymaps (udev hwdb)"
 echo "   ℹ️  What this does:"
 echo "       • Maps Fn+F8 to microphone mute and Fn+F11 / Fn+F12 to keyboard brightness."
+echo "       • Turns on the microphone LED on the Nitro AN16-42 (after a reboot)."
 echo "       • Maps the dedicated NitroSense key (scancode 0xf5) to prog1 for instant GUI launching."
 echo "       • Applies hardware mappings for Acer Nitro 16 (AN16-42 & compatible models)."
 echo ""
@@ -125,6 +126,11 @@ if [ "$INSTALL_HWDB" = true ]; then
     systemd-hwdb update || true
     udevadm trigger /dev/input/event* 2>/dev/null || true
     echo "✓ HWDB keymap installed. Log out and back in to use Fn+F8."
+  fi
+  # The LED setting is only known to work on this model
+  if [ "$(cat /sys/class/dmi/id/product_name 2>/dev/null)" = "Nitro AN16-42" ]; then
+    install -m 644 "${SCRIPT_DIR}/configs/acer-nitro-micmute-led.conf" /etc/modprobe.d/
+    echo "✓ Microphone LED setting installed. It takes effect after a reboot."
   fi
 fi
 
