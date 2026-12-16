@@ -5,8 +5,8 @@
 <h1 align="center">myf-linuwu 🎮🐧</h1>
 
 <p align="center">
-  <b>Acer Nitro & Predator Serisi için Optimize Edilmiş Gelişmiş Linux Kernel Sürücüsü (DKMS)</b><br>
-  <i>Özellikle Acer Nitro 16 (AN16-42 / AMD Ryzen Zen 4 + RTX 40 Serisi) için Özel Geliştirmeler İçerir</i>
+  <b>Acer Nitro & Predator Serisi için Linux Kernel Sürücüsü (DKMS)</b><br>
+  <i>Linuwu-Sense'in Acer Nitro 16 (AN16-42) desteği eklenmiş sürümü</i>
 </p>
 
 <p align="center">
@@ -20,7 +20,7 @@
 
 ## 📌 Proje Hakkında & Orijinal Kaynak
 
-Bu proje, Acer Predator ve Nitro serisi dizüstü bilgisayarlar için geliştirilmiş efsanevi açık kaynak çekirdek sürücüsü olan **[0x7375646F / Linuwu-Sense](https://github.com/0x7375646F/Linuwu-Sense)** projesinden çatallanmış (fork) ve **[@bymayfe](https://github.com/bymayfe)** tarafından modernize edilmiştir.
+Bu proje, Acer Predator ve Nitro serisi dizüstü bilgisayarlar için geliştirilmiş açık kaynak çekirdek sürücüsü olan **[0x7375646F / Linuwu-Sense](https://github.com/0x7375646F/Linuwu-Sense)** projesinden çatallanmış (fork) ve **[@bymayfe](https://github.com/bymayfe)** tarafından Acer Nitro 16 (AN16-42) için uyarlanmıştır.
 
 ### 🌟 Orijinal Geliştiricilere Atıf & Teşekkür:
 - **Orijinal Sürücü Sahibi:** [@0x7375646F](https://github.com/0x7375646F) ([Linuwu-Sense Deposu](https://github.com/0x7375646F/Linuwu-Sense))
@@ -34,15 +34,21 @@ Bu proje, Acer Predator ve Nitro serisi dizüstü bilgisayarlar için geliştiri
 
 | Özellik | Orijinal `linuwu-sense` | `myf-linuwu` (Bu Fork) |
 | :--- | :--- | :--- |
-| **Acer Nitro 16 (AN16-42 / 8845HS) Desteği** | Genel `predator_v4` eşleşmesi | Zen 4 mobile mimarisine özel optimize WMI/ACPI zamanlamaları |
-| **Canlı WMI Debug Kapısı (`raw_profile`)** | ❌ Yok | ✅ `/sys/.../nitro_sense/raw_profile` ile canlı hex WMI profil testi |
-| **Gereksiz EC Turuncu Flaşının Bastırılması** | ❌ Yok (Her dengeli geçişinde flaş basar) | ✅ Akıllı mod geçişlerinde donanımsal çakışmayı önleyen filtre |
-| **4-Bölge RGB Bellek & Güvenlik Kilidi** | Temel sysfs kaydı | Buffer taşmalarını önleyen güvenli `four_zoned_kb` ve `per_zone_mode` kontrolü |
-| **Otomatik DKMS & Servis Yönetimi** | Manuel derleme adımları | ✅ Tek komutla otomatik kaldıran, derleyen ve yükleyen `install.sh` |
+| **Acer Nitro 16 (AN16-42) tanıma** | Model listesinde yok | Listeye eklendi, AN16-41 ile aynı ayarları kullanır |
+| **Mod (Turbo) tuşu** | Modu sürücü değiştirir | Tuş basışı `KEY_PROG2` olarak iletilir, modu kullanıcı alanındaki bir program değiştirir |
+| **`raw_profile`** | Yok | Ham WMI profil kodunu okuyup yazan sysfs dosyası (hata ayıklama için) |
+| **Klavye eşlemeleri (hwdb)** | Yok | Fn+F11 / Fn+F12 klavye ışığı ve NitroSense tuşu |
+| **Kurulum** | `make` ile | DKMS kuran `install.sh` ve kaldıran `uninstall.sh` |
+
+Karşılaştırma, DAMX 1.0.2 ile dağıtılan Linuwu-Sense kaynağına göre yapılmıştır.
+
+> ⚠️ **Mod tuşu tek başına çalışmaz.** Bu fork'ta sürücü tuşa basıldığında modu kendisi değiştirmez. Bu, **bütün modeller** için geçerlidir. Tuşun çalışması için [myf-damx](https://github.com/bymayfe/myf-damx) daemon'u ya da `KEY_PROG2` tuşunu dinleyen başka bir program gerekir.
 
 ---
 
 ## ✨ Temel Yetenekler
+
+Bu yetenekler orijinal Linuwu-Sense'ten gelir:
 
 - ⚡ **WMI ACPI Platform Profilleri:** `quiet` (⚪), `balanced` (🟡), `balanced-performance` (🔴), `performance` (🟣), `low-power` (🟢).
 - 🌡️ **Doğrudan Fan Devir Kontrolü:** Acer EC üzerinden CPU & GPU fan devirlerini %0 ile %100 arasında manuel ayarlama veya otomatikte bırakma.
