@@ -2,7 +2,7 @@
 
 Bu belge, **[myf-linuwu](https://github.com/bymayfe/myf-linuwu)** ile orijinal **[0x7375646F / Linuwu-Sense](https://github.com/0x7375646F/Linuwu-Sense)** sürücüsü arasındaki farkları listeler. Karşılaştırma, DAMX 1.0.2 ile dağıtılan Linuwu-Sense kaynağına göre yapılmıştır.
 
-## Sürüm 1.0.2-myf
+## Sürüm 1.0.3
 
 ### Sürücü (`linuwu_sense.c`)
 - **Acer Nitro AN16-42 desteği:** Model DMI listesine eklendi ve AN16-41 ile aynı ayarlara bağlandı.
@@ -16,6 +16,7 @@ Bu belge, **[myf-linuwu](https://github.com/bymayfe/myf-linuwu)** ile orijinal *
 - **`uninstall.sh`:** Modülü, DKMS kaydını, kaynak dosyalarını, tuş eşlemesini ve mikrofon ışığı ayarını kaldırır.
 - **Klavye eşlemeleri:** Fn+F8 mikrofon, Fn+F11 / Fn+F12 klavye ışığı ve NitroSense tuşu için hwdb kuralı eklendi. Önceki sürümde Fn+F8 yanlışlıkla klavye ışığına bağlıydı.
 - **Mikrofon ışığı (AN16-42):** Fn+F8 ışığını açan `snd_hda_intel` ayarı eklendi. Yalnızca bu modelde kurulur ve yeniden başlatınca etkinleşir.
+- **DKMS sürümü:** 1.0.3 oldu. `install.sh` eski sürümleri kaldırır.
 
 ### Belge düzeltmesi
 Bu belgenin ve README'nin önceki sürümlerinde Zen 4'e özel WMI zamanlamaları, RGB bellek güvenliği düzeltmeleri ve gereksiz EC sinyallerini önleyen bir filtre yazıyordu. Sürücüde böyle değişiklikler yoktur, bu maddeler kaldırıldı.

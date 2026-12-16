@@ -12,7 +12,7 @@ fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 MODULE_NAME="linuwu_sense"
-MODULE_VERSION="1.0.2"
+MODULE_VERSION="1.0.3"
 SRC_DIR="/usr/src/${MODULE_NAME}-${MODULE_VERSION}"
 AUTO_YES=false
 
@@ -105,7 +105,10 @@ if [ "$BUILD_DKMS" = true ]; then
   cp -fv "${SCRIPT_DIR}/dkms.conf" "${SRC_DIR}/"
 
   echo "🔨 [2/3] Registering and compiling DKMS module..."
-  dkms remove "${MODULE_NAME}/${MODULE_VERSION}" --all 2>/dev/null || true
+  # Also clear older versions, which would compete with this one
+  for old in $(dkms status "${MODULE_NAME}" | sed -n "s#^${MODULE_NAME}/\([^,:]*\).*#\1#p" | sort -u); do
+    dkms remove "${MODULE_NAME}/${old}" --all 2>/dev/null || true
+  done
   dkms add "${MODULE_NAME}/${MODULE_VERSION}" || true
   dkms build "${MODULE_NAME}/${MODULE_VERSION}" --force
   dkms install "${MODULE_NAME}/${MODULE_VERSION}" --force

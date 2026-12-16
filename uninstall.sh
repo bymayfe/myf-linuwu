@@ -7,7 +7,7 @@ if [ "$EUID" -ne 0 ]; then
 fi
 
 MODULE_NAME="linuwu_sense"
-MODULE_VERSION="1.0.2"
+MODULE_VERSION="1.0.3"
 
 echo "🗑️ [myf-linuwu] Kaldırılıyor..."
 modprobe -r "${MODULE_NAME}" 2>/dev/null || true
