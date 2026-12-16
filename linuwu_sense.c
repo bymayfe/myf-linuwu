@@ -2911,7 +2911,11 @@ static void acer_wmi_notify(union acpi_object *obj, void *context)
                                         !(device_state & ACER_WMID3_GDS_BLUETOOTH));
                 break;
             case KEY_TOUCHPAD_TOGGLE:
-                scancode = (device_state & ACER_WMID3_GDS_TOUCHPAD) ? KEY_TOUCHPAD_ON : KEY_TOUCHPAD_OFF;
+                /* The AN16-42 firmware toggles the touchpad itself and sets bit 0 when it is on. */
+                if (dmi_match(DMI_PRODUCT_NAME, "Nitro AN16-42"))
+                    scancode = (device_state & BIT(0)) ? KEY_TOUCHPAD_ON : KEY_TOUCHPAD_OFF;
+                else
+                    scancode = (device_state & ACER_WMID3_GDS_TOUCHPAD) ? KEY_TOUCHPAD_ON : KEY_TOUCHPAD_OFF;
             }
             sparse_keymap_report_event(acer_wmi_input_dev, scancode, 1, true);
         }

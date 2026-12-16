@@ -37,7 +37,8 @@ Bu proje, Acer Predator ve Nitro serisi dizüstü bilgisayarlar için geliştiri
 | **Acer Nitro 16 (AN16-42) tanıma** | Model listesinde yok | Listeye eklendi, AN16-41 ile aynı ayarları kullanır |
 | **Mod (Turbo) tuşu** | Modu sürücü değiştirir | Tuş basışı `KEY_PROG2` olarak iletilir, modu kullanıcı alanındaki bir program değiştirir |
 | **`raw_profile`** | Yok | Ham WMI profil kodunu okuyup yazan sysfs dosyası (hata ayıklama için) |
-| **Klavye eşlemeleri (hwdb)** | Yok | Fn+F11 / Fn+F12 klavye ışığı ve NitroSense tuşu |
+| **Klavye eşlemeleri (hwdb)** | Yok | Fn+F8 mikrofon, Fn+F11 / Fn+F12 klavye ışığı ve NitroSense tuşu |
+| **Fn+F10 touchpad bildirimi (AN16-42)** | Hep "kapalı" bildirir | Gerçek durumu bildirir |
 | **Kurulum** | `make` ile | DKMS kuran `install.sh` ve kaldıran `uninstall.sh` |
 
 Karşılaştırma, DAMX 1.0.2 ile dağıtılan Linuwu-Sense kaynağına göre yapılmıştır.

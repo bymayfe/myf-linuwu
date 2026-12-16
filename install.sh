@@ -82,12 +82,12 @@ fi
 # ------------------------------------------------------------------------------
 echo "📌 [Component 3/3] Hardware Keyboard Keymaps (udev hwdb)"
 echo "   ℹ️  What this does:"
-echo "       • FIXES non-working Fn+F11 (keyboard brightness down) and Fn+F12 (brightness up)."
+echo "       • Maps Fn+F8 to microphone mute and Fn+F11 / Fn+F12 to keyboard brightness."
 echo "       • Maps the dedicated NitroSense key (scancode 0xf5) to prog1 for instant GUI launching."
 echo "       • Applies hardware mappings for Acer Nitro 16 (AN16-42 & compatible models)."
 echo ""
 INSTALL_HWDB=true
-if ! ask_user "👉 Install Acer Nitro 16 Hardware Keymaps (Fn+F11/F12 & Nitro key)?" "Y"; then
+if ! ask_user "👉 Install Acer Nitro 16 Hardware Keymaps (Fn+F8/F11/F12 & Nitro key)?" "Y"; then
   INSTALL_HWDB=false
 fi
 echo ""
@@ -124,7 +124,7 @@ if [ "$INSTALL_HWDB" = true ]; then
     cp -fv "${SCRIPT_DIR}/configs/90-acer-nitro-an16.hwdb" /etc/udev/hwdb.d/
     systemd-hwdb update || true
     udevadm trigger /dev/input/event* 2>/dev/null || true
-    echo "✓ HWDB keymap active: Fn+F11/F12 brightness and NitroSense key working."
+    echo "✓ HWDB keymap installed. Log out and back in to use Fn+F8."
   fi
 fi
 
